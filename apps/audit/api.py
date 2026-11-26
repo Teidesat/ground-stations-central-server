@@ -46,15 +46,9 @@ async def get_all_logs(request, filters: LogFilterSchema = Query(...)):
         logs_list = await sync_to_async(list)(logs)
         serializer = LogSerializer(logs_list, request=request)
 
-        await create_log(
-            level='INFO',
-            logger='audit-api',
-            module='audit.api',
-            function='get_all_logs',
-            message=f'Retrieved {len(logs_list)} log entries',
-            request=request,
-        )
-
+        # No se registra la lectura de logs: consultar el registro de auditoría
+        # no debe generar nuevas entradas (con refresco periódico desde
+        # Fomalhaut la tabla crecía indefinidamente).
         return 200, serializer.serialize()
 
     except Exception as e:
