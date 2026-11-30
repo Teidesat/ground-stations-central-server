@@ -254,6 +254,32 @@ class SoftwareUpdateMessageSchema(Schema):
         }
 
 
+# Heredan de los esquemas de mensaje (usados también como entrada) y añaden
+# el id de base de datos, que solo existe una vez guardado el mensaje.
+
+class TelemetryMessageOut(TelemetryMessageSchema):
+    """Telemetry message as returned by the historical endpoint."""
+
+    id: int
+
+
+class EventMessageOut(EventMessageSchema):
+    """Event message as returned by the historical endpoint."""
+
+    id: int
+
+
+class StatusMessageOut(StatusMessageSchema):
+    """Status message as returned by the historical endpoint."""
+
+    id: int
+
+
+class CommandMessageOut(CommandMessageSchema):
+    """Command message as returned by the historical endpoint."""
+
+    id: int
+
 class BaseRequestSchema(Schema):
     """Base request schema with common validation."""
 

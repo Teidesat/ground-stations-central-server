@@ -95,6 +95,7 @@ class TestHistoricalDataEndpoints:
         data = response.json()
         assert len(data) == 1
         assert data[0]['command_type'] == "CHANGE_MODE"
+        assert isinstance(data[0]['id'], int)
 
     def test_historical_software_updates_with_data(self, api_client):
         """Test retrieving historical software updates."""

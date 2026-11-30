@@ -17,6 +17,11 @@ from .clients import ExternalServiceClient
 from .config import APIPaths, ServiceRegistry, VALID_DESTINATIONS
 from .exceptions import ExternalServiceError, InvalidDestinationError
 from .schemas import (
+    CommandMessageOut,
+    EventMessageOut,
+    StatusMessageOut,
+    TelemetryMessageOut,
+    CommandFilterSchema,
     CommandFilterSchema,
     CommandMessageSchema,
     EventFilterSchema,
@@ -63,7 +68,7 @@ def _get_service_client(destination: str) -> ExternalServiceClient:
     return ExternalServiceClient(service)
 
 
-@router.get("/historical/telemetry", response=List[TelemetryMessageSchema])
+@router.get("/historical/telemetry", response=List[TelemetryMessageOut])
 async def get_telemetry_data(request, filters: TelemetryFilterSchema = Query(...)):
     """Retrieve historical telemetry data from the database.
 
@@ -92,7 +97,7 @@ async def get_telemetry_data(request, filters: TelemetryFilterSchema = Query(...
     return result
 
 
-@router.get("/historical/events", response=List[EventMessageSchema])
+@router.get("/historical/events", response=List[EventMessageOut])
 async def get_event_data(request, filters: EventFilterSchema = Query(...)):
     """Retrieve historical event data from the database.
 
@@ -121,7 +126,7 @@ async def get_event_data(request, filters: EventFilterSchema = Query(...)):
     return result
 
 
-@router.get("/historical/status", response=List[StatusMessageSchema])
+@router.get("/historical/status", response=List[StatusMessageOut])
 async def get_status_data(request, filters: StatusFilterSchema = Query(...)):
     """Retrieve historical system status data from the database.
 
@@ -149,7 +154,7 @@ async def get_status_data(request, filters: StatusFilterSchema = Query(...)):
     return result
 
 
-@router.get("/historical/commands", response=List[CommandMessageSchema])
+@router.get("/historical/commands", response=List[CommandMessageOut])
 async def get_command_data(request, filters: CommandFilterSchema = Query(...)):
     """Retrieve historical command data from the database.
 
