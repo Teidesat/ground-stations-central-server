@@ -24,7 +24,7 @@ class MessageType(str, Enum):
     COMMAND = "CM"
     TELEMETRY = "TM"
     EVENT = "EV"
-    STATUS = "SM"
+    STATUS = "ST"
 
 
 class TelemetryFilterSchema(FilterSchema):
@@ -197,7 +197,7 @@ class StatusMessageSchema(Schema):
     class Config:
         json_schema_extra = {
             "example": {
-                "message_type": "SM",
+                "message_type": "ST",
                 "source": "satellite",
                 "destination": "fomalhaut",
                 "timestamp": "2024-01-01T12:00:00Z",

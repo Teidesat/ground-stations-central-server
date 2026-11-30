@@ -34,7 +34,7 @@ class EventResponse(BaseModel):
 
 
 class StatusResponse(BaseModel):
-    message_type: str = "SM"
+    message_type: str = "ST"
     source: str = "TEST-SAT-1"
     destination: Optional[str] = None
     timestamp: str = "2026-01-01T00:00:00Z"

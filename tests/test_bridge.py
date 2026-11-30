@@ -217,7 +217,7 @@ class TestLiveDataEndpoints:
         assert response.status_code == 200
         data = response.json()
         assert data['status'] == 'success'
-        assert data['message']['message_type'] == 'SM'
+        assert data['message']['message_type'] == 'ST'
 
     def test_send_command_with_fake_server(self, api_client, fake_server):
         from datetime import datetime
