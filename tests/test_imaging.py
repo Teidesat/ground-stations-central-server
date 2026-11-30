@@ -9,7 +9,7 @@ from django.utils import timezone
 from PIL import Image
 import io
 
-pytestmark = pytest.mark.django_db
+pytestmark = pytest.mark.django_db(databases=["default", "timescale"])
 
 @pytest.fixture(autouse=True)
 def clean_images():

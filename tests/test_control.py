@@ -4,7 +4,7 @@ Tests for the mission app (telemetry, commands, events, status).
 
 import pytest
 
-pytestmark = pytest.mark.django_db
+pytestmark = pytest.mark.django_db(databases=["default", "timescale"])
 
 
 class TestTelemetryModel:

@@ -6,7 +6,7 @@ import pytest
 from datetime import datetime, timedelta
 from django.utils import timezone
 
-pytestmark = pytest.mark.django_db()
+pytestmark = pytest.mark.django_db(databases=["default", "timescale"])
 
 @pytest.fixture(autouse=True)
 def clean_logs():

@@ -4,7 +4,7 @@ Tests for the bridge app (data routing and external communication).
 
 import pytest
 
-pytestmark = pytest.mark.django_db
+pytestmark = pytest.mark.django_db(databases=["default", "timescale"])
 
 
 class TestHistoricalDataEndpoints:
