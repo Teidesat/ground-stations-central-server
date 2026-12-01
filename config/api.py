@@ -1,12 +1,15 @@
 # config/api.py
 """Ninja API configuration and routing for the Satellite Ground Station."""
 
+from typing import Any, Dict
+
 from ninja import NinjaAPI, UploadedFile
 
 from apps.audit.api import router as audit_router
 from apps.bridge.api import router as bridge_router
 from apps.imaging.api import router as imaging_router
 from config.auth import SimpleTokenAuth
+from config.schemas import ApiRootSchema, ErrorDetailSchema, HealthSchema
 from core.buffers.stack_buffer import StackBuffer
 from core.classifiers.image_classifier import Classifier
 from core.tasks.processor import BufferProcessor
@@ -59,7 +62,7 @@ async def upload_data(request, files: list[UploadedFile]):
     return {"success": True, "files_processed": len(files)}
 
 
-@api.get("/health", tags=["General"])
+@api.get("/health", tags=["General"], response={200: HealthSchema, 401: ErrorDetailSchema})
 def health_check(request):
     """Health check endpoint for monitoring.
 
@@ -72,7 +75,7 @@ def health_check(request):
     return {"status": "healthy", "buffer_size": len(stack_buffer)}
 
 
-@api.get("/processor/status", tags=["General"])
+@api.get("/processor/status", tags=["General"], response={200: Dict[str, Any], 401: ErrorDetailSchema})
 def get_processor_status(request):
     """Get the current buffer processor status.
 
@@ -88,7 +91,7 @@ def get_processor_status(request):
     return {"status": "not_initialized"}
 
 
-@api.get("/", tags=["General"])
+@api.get("/", tags=["General"], response={200: ApiRootSchema, 401: ErrorDetailSchema})
 def api_root(request):
     """API root endpoint providing available endpoint information.
 

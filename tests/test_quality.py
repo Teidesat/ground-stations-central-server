@@ -56,6 +56,15 @@ class TestAPIStructure:
         
         assert response.status_code in [200, 404]
 
+    def test_health_endpoint_is_documented(self, api_client):
+        """/health declares its 200 schema and the 401 response in OpenAPI."""
+        response = api_client.get('/api/openapi.json')
+
+        assert response.status_code == 200
+        responses = response.json()['paths']['/api/health']['get']['responses']
+        assert '401' in responses
+        assert '$ref' in str(responses['200'])
+
 
 class TestModelsIntegrity:
     """Tests for model integrity and constraints."""
