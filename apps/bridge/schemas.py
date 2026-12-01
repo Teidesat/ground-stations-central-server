@@ -30,8 +30,8 @@ class MessageType(str, Enum):
 class TelemetryFilterSchema(FilterSchema):
     """Filter schema for telemetry data queries."""
 
-    source: Optional[str] = None
-    destination: Optional[str] = None
+    source: Optional[str] = Field(None, q='source__iexact')
+    destination: Optional[str] = Field(None, q='destination__iexact')
     timestamp_gte: Optional[datetime] = Field(None, q='timestamp__gte')
     timestamp_lte: Optional[datetime] = Field(None, q='timestamp__lte')
     subsystem: Optional[str] = None
@@ -46,8 +46,8 @@ class TelemetryFilterSchema(FilterSchema):
 class EventFilterSchema(FilterSchema):
     """Filter schema for event data queries."""
 
-    source: Optional[str] = None
-    destination: Optional[str] = None
+    source: Optional[str] = Field(None, q='source__iexact')
+    destination: Optional[str] = Field(None, q='destination__iexact')
     timestamp_gte: Optional[datetime] = Field(None, q='timestamp__gte')
     timestamp_lte: Optional[datetime] = Field(None, q='timestamp__lte')
     subsystem: Optional[str] = None
@@ -61,8 +61,8 @@ class EventFilterSchema(FilterSchema):
 class StatusFilterSchema(FilterSchema):
     """Filter schema for status data queries."""
 
-    source: Optional[str] = None
-    destination: Optional[str] = None
+    source: Optional[str] = Field(None, q='source__iexact')
+    destination: Optional[str] = Field(None, q='destination__iexact')
     timestamp_gte: Optional[datetime] = Field(None, q='timestamp__gte')
     subsystem: Optional[str] = None
     mode: Optional[str] = None
@@ -83,14 +83,14 @@ class SoftwareUpdateFilterSchema(FilterSchema):
     uploaded_at_date: Optional[str] = Field(None, q='uploaded_at__date')
     timestamp_gte: Optional[datetime] = Field(None, q='timestamp__gte')
     timestamp_lte: Optional[datetime] = Field(None, q='timestamp__lte')
-    source: Optional[str] = None
-    destination: Optional[str] = None
+    source: Optional[str] = Field(None, q='source__iexact')
+    destination: Optional[str] = Field(None, q='destination__iexact')
 
 class CommandFilterSchema(FilterSchema):
     """Filter schema for command data queries."""
 
-    source: Optional[str] = None
-    destination: Optional[str] = None
+    source: Optional[str] = Field(None, q='source__iexact')
+    destination: Optional[str] = Field(None, q='destination__iexact')
     timestamp_gte: Optional[datetime] = Field(None, q='timestamp__gte')
     timestamp_lte: Optional[datetime] = Field(None, q='timestamp__lte')
     subsystem: Optional[str] = None

@@ -60,6 +60,25 @@ class TestHistoricalDataEndpoints:
         assert len(data) == 1
         assert data[0]['code'] == "STARTUP"
 
+    def test_historical_filter_source_is_case_insensitive(self, api_client):
+        """Filtering by source finds messages regardless of letter case."""
+        from apps.control.models import EventMessage
+
+        for source in ["satellite", "SATELLITE"]:
+            EventMessage.objects.create(
+                source=source,
+                destination="fomalhaut",
+                subsystem="THERMAL",
+                severity="CRITICAL",
+                code="OVERTEMP",
+                description=f"Stored with source={source}",
+            )
+
+        response = api_client.get('/api/bridge/historical/events', {'source': 'satellite'})
+
+        assert response.status_code == 200
+        assert len(response.json()) == 2
+
     def test_historical_status_with_data(self, api_client):
         from apps.control.models import StatusMessage
         
