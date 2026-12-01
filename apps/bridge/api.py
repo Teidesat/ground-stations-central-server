@@ -251,6 +251,17 @@ async def send_command_data(request, data: CommandMessageSchema):
     except InvalidDestinationError as e:
         return JsonResponse({'error': str(e)}, status=400)
     except ExternalServiceError as e:
+        # El envío ha fallado, pero el intento debe quedar en el histórico para
+        # que el operador sepa qué se intentó, cuándo y que no llegó a su destino.
+        await store_command_data(data.model_copy(update={'status': 'FAILED'}))
+        await create_log(
+            level='ERROR',
+            logger='bridge-api',
+            module='bridge.api',
+            function='send_command_data',
+            message=f'Failed to send command to {data.destination}: {e}',
+            request=request,
+        )
         return JsonResponse({'error': 'Failed to send command', 'detail': str(e)}, status=502)
     except Exception as e:
         await create_log(

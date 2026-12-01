@@ -244,6 +244,39 @@ class TestLiveDataEndpoints:
         data = response.json()
         assert data['status'] == 'success'
 
+    def test_send_command_failure_is_stored_as_failed(self, api_client, mocker):
+        """A command that cannot be delivered is kept in the history as FAILED."""
+        from datetime import datetime
+        from apps.bridge.exceptions import ExternalServiceError
+        from apps.control.models import CommandMessage
+
+        # Simula que la estación de destino no responde
+        mocker.patch(
+            'apps.bridge.api.ExternalServiceClient.post',
+            side_effect=ExternalServiceError('Station unreachable'),
+        )
+
+        command_data = {
+            "source": "fomalhaut",
+            "destination": "satellite",
+            "timestamp": datetime.now().isoformat(),
+            "subsystem": "OBC",
+            "parameters": {"mode": "NOMINAL"},
+            "status": "SENT",
+            "command_type": "CHANGE_MODE"
+        }
+
+        response = api_client.post(
+            '/api/bridge/stream/commands',
+            data=command_data,
+            content_type='application/json'
+        )
+
+        assert response.status_code == 502
+        stored = CommandMessage.objects.get()
+        assert stored.status == "FAILED"
+        assert stored.command_type == "CHANGE_MODE"
+        
     def test_live_software_update_with_fake_server(self, api_client):
         """Test getting live software update from fake server."""
         from apps.control.models import SoftwareUpdateMessage
