@@ -97,6 +97,30 @@ class TestHistoricalDataEndpoints:
         assert data[0]['command_type'] == "CHANGE_MODE"
         assert isinstance(data[0]['id'], int)
 
+    def test_historical_commands_newest_first(self, api_client):
+        """Historical endpoints return the most recent messages first."""
+        from datetime import timedelta
+        from django.utils import timezone
+        from apps.control.models import CommandMessage
+
+        now = timezone.now()
+        # Se guarda primero el más antiguo: sin order_by saldría primero
+        for hours, command_type in [(3, "CHANGE_MODE"), (1, "TAKE_PICTURE")]:
+            CommandMessage.objects.create(
+                command_type=command_type,
+                subsystem="OBC",
+                parameters={},
+                source="fomalhaut",
+                destination="satellite",
+                timestamp=now - timedelta(hours=hours),
+            )
+
+        response = api_client.get('/api/bridge/historical/commands')
+
+        assert response.status_code == 200
+        types = [c['command_type'] for c in response.json()]
+        assert types == ["TAKE_PICTURE", "CHANGE_MODE"]
+
     def test_historical_software_updates_with_data(self, api_client):
         """Test retrieving historical software updates."""
         from apps.control.models import SoftwareUpdateMessage
@@ -132,10 +156,11 @@ class TestHistoricalDataEndpoints:
         
         assert response.status_code == 200
         data = response.json()
-        assert len(data) == 2
         assert data[0]['message_type'] == "UP"
-        assert 'verified' in data[0]
-        assert data[0]['verified'] is not False
+        # Comprobar cada actualización por su versión, no por su posición
+        by_version = {update['version']: update for update in data}
+        assert by_version['1.0.0']['verified'] is True
+        assert by_version['2.0.0']['verified'] is False
 
     def test_historical_software_updates_with_filters(self, api_client):
         """Test filtering software updates."""
@@ -276,7 +301,7 @@ class TestLiveDataEndpoints:
         stored = CommandMessage.objects.get()
         assert stored.status == "FAILED"
         assert stored.command_type == "CHANGE_MODE"
-        
+
     def test_live_software_update_with_fake_server(self, api_client):
         """Test getting live software update from fake server."""
         from apps.control.models import SoftwareUpdateMessage

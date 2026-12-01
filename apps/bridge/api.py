@@ -79,7 +79,7 @@ async def get_telemetry_data(request, filters: TelemetryFilterSchema = Query(...
     Returns:
         List of telemetry message dictionaries.
     """
-    qs = TelemetryMessage.objects.all()
+    qs = TelemetryMessage.objects.order_by('-timestamp')
     qs = filters.filter(qs)
 
     serializer = TelemetrySerializer()
@@ -108,7 +108,7 @@ async def get_event_data(request, filters: EventFilterSchema = Query(...)):
     Returns:
         List of event message dictionaries.
     """
-    qs = EventMessage.objects.all()
+    qs = EventMessage.objects.order_by('-timestamp')
     qs = filters.filter(qs)
 
     serializer = EventSerializer()
@@ -137,7 +137,7 @@ async def get_status_data(request, filters: StatusFilterSchema = Query(...)):
     Returns:
         List of status message dictionaries.
     """
-    qs = StatusMessage.objects.all()
+    qs = StatusMessage.objects.order_by('-timestamp')
     qs = filters.filter(qs)
 
     serializer = StatusSerializer()
@@ -165,7 +165,7 @@ async def get_command_data(request, filters: CommandFilterSchema = Query(...)):
     Returns:
         List of command message dictionaries.
     """
-    qs = CommandMessage.objects.all()
+    qs = CommandMessage.objects.order_by('-timestamp')
     qs = filters.filter(qs)
 
     serializer = CommandSerializer()
@@ -187,7 +187,7 @@ async def get_historical_software_updates(request, filters: SoftwareUpdateFilter
     """Retrieve historical software update data from the database."""
     from apps.control.models import SoftwareUpdateMessage
     
-    qs = SoftwareUpdateMessage.objects.all()
+    qs = SoftwareUpdateMessage.objects.order_by('-timestamp')
     qs = filters.filter(qs)
     
     serializer = SoftwareUpdateSerializer()
