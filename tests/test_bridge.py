@@ -79,6 +79,20 @@ class TestHistoricalDataEndpoints:
         assert response.status_code == 200
         assert len(response.json()) == 2
 
+    def test_historical_reads_do_not_create_logs(self, api_client):
+        """Reading the history must not write entries in the audit log."""
+        from apps.audit.models import LogEntry
+
+        # Se compara antes/después: otros tests pueden haber dejado logs, porque
+        # las vistas asíncronas escriben en otra conexión de base de datos.
+        logs_before = LogEntry.objects.count()
+
+        for path in ['telemetry', 'events', 'status', 'commands', 'software_updates']:
+            response = api_client.get(f'/api/bridge/historical/{path}')
+            assert response.status_code == 200
+
+        assert LogEntry.objects.count() == logs_before
+
     def test_historical_status_with_data(self, api_client):
         from apps.control.models import StatusMessage
         

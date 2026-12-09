@@ -85,14 +85,8 @@ async def get_telemetry_data(request, filters: TelemetryFilterSchema = Query(...
     serializer = TelemetrySerializer()
     result = [serializer.serialize_instance(item) async for item in qs]
 
-    await create_log(
-        level='INFO',
-        logger='bridge-api',
-        module='bridge.api',
-        function='get_telemetry_data',
-        message=f'Retrieved {len(result)} telemetry records',
-        request=request,
-    )
+    # La lectura del histórico no se registra en los logs: Fomalhaut lo
+    # consulta cada pocos segundos y llenaba la tabla de entradas sin valor.
 
     return result
 
@@ -114,14 +108,8 @@ async def get_event_data(request, filters: EventFilterSchema = Query(...)):
     serializer = EventSerializer()
     result = [serializer.serialize_instance(item) async for item in qs]
 
-    await create_log(
-        level='INFO',
-        logger='bridge-api',
-        module='bridge.api',
-        function='get_event_data',
-        message=f'Retrieved {len(result)} event records',
-        request=request,
-    )
+    # La lectura del histórico no se registra en los logs: Fomalhaut lo
+    # consulta cada pocos segundos y llenaba la tabla de entradas sin valor.
 
     return result
 
@@ -142,14 +130,8 @@ async def get_status_data(request, filters: StatusFilterSchema = Query(...)):
 
     serializer = StatusSerializer()
     result = [serializer.serialize_instance(item) async for item in qs]
-    await create_log(
-        level='INFO',
-        logger='bridge-api',
-        module='bridge.api',
-        function='get_status_data',
-        message=f'Retrieved {len(result)} status records',
-        request=request,
-    )
+    # La lectura del histórico no se registra en los logs: Fomalhaut lo
+    # consulta cada pocos segundos y llenaba la tabla de entradas sin valor.
 
     return result
 
@@ -171,14 +153,8 @@ async def get_command_data(request, filters: CommandFilterSchema = Query(...)):
     serializer = CommandSerializer()
     result = [serializer.serialize_instance(item) async for item in qs]
 
-    await create_log(
-        level='INFO',
-        logger='bridge-api',
-        module='bridge.api',
-        function='get_command_data',
-        message=f'Retrieved {len(result)} command records',
-        request=request,
-    )
+    # La lectura del histórico no se registra en los logs: Fomalhaut lo
+    # consulta cada pocos segundos y llenaba la tabla de entradas sin valor.
 
     return result
 
@@ -193,14 +169,8 @@ async def get_historical_software_updates(request, filters: SoftwareUpdateFilter
     serializer = SoftwareUpdateSerializer()
     result = [serializer.serialize_instance(item) async for item in qs]
     
-    await create_log(
-        level='INFO',
-        logger='bridge-api',
-        module='bridge.api.software_updates',
-        function='get_historical_software_updates',
-        message=f'Retrieved {len(result)} software update records',
-        request=request
-    )
+    # La lectura del histórico no se registra en los logs: Fomalhaut lo
+    # consulta cada pocos segundos y llenaba la tabla de entradas sin valor.
     
     return result
 
