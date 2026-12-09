@@ -9,6 +9,9 @@
 
 > From TEIDESAT Project and Hyperspace Canarias
 
+> **Demo JTI:** this branch includes a satellite simulator and fake ground stations for live
+> demonstrations together with Fomalhaut. Instructions (in Spanish): [`demo/README.md`](demo/README.md).
+
 ## Description
 
 GSCS is a server that receives raw data from the Optical Ground Station (OGS), converts, decrypts, stores, and verifies errors. It also communicates with the Satellite (SAT) and the Radio Ground Station (RGS). It uses a double buffer system to optimize processing and ensure data synchronization within a maximum time of 1 hour, supported by a dual-database architecture (PostgreSQL + TimescaleDB) and decoupled filesystem storage for satellite images.
