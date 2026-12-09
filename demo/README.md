@@ -50,7 +50,7 @@ Abre `http://localhost:20001/Fomalhaut`.
 
 | Pantalla | Qué ocurre |
 |---|---|
-| **Comunicaciones** | Servidor *Online*; enlace de radio *Active*; el enlace óptico se activa 2 min de cada 6 (pases del satélite). Con `--pass-events`, cada pase deja además eventos *LINK_ACQUIRED* / *LINK_LOST* en el historial |
+| **Comunicaciones** | Servidor *Online*, enlace de radio *Active*, el enlace óptico se activa 2 min de cada 6 (pases del satélite). Con `--pass-events`, cada pase deja además eventos *LINK_ACQUIRED* / *LINK_LOST* en el historial |
 | **Temperatura** | Las piezas oscilan suavemente (órbita día/noche) y el modelo 3D cambia de color |
 | **Sensores** | Modo actual del satélite y todos los componentes en verde |
 | **Logs** | Actividad del servidor en directo |
