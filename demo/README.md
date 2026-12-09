@@ -5,8 +5,8 @@ misión (Fomalhaut)** trabajando juntos. Un simulador hace de satélite y dos es
 falsas hacen de antenas, de modo que los visitantes pueden enviar órdenes desde
 Fomalhaut y ver al momento cómo reacciona el satélite.
 
-> **Solo para demostraciones.** El simulador escribe datos inventados en la base de
-> datos y la opción `--clean` borra los mensajes de control existentes.
+ **Solo para demostraciones.** El simulador escribe datos inventados en la base de 
+ datos y la opción `--clean` borra los mensajes de control existentes.
 
 
 
