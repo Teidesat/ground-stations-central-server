@@ -12,12 +12,12 @@ Fomalhaut y ver al momento cómo reacciona el satélite.
 
 ## Antes de las jornadas (la noche anterior, con internet)
 
-- [ ] Estar en la rama `demo/jti`.
-- [ ] Construir y arrancar una vez el servidor (`docker compose up -d --build`) para que las
-      imágenes de Docker queden descargadas. **El día de la demo no se usa `--build`.**
-- [ ] Tener `node_modules` instalado en Fomalhaut (`npm install`). 
-- [ ] Ensayo completo con el wifi desactivado siguiendo esta guía.
-- [ ] Portátil: suspensión y bloqueo de pantalla desactivados.
+Estar en la rama `demo/jti`.
+Construir y arrancar una vez el servidor (`docker compose up -d --build`) para que las
+imágenes de Docker queden descargadas. **El día de la demo no se usa `--build`.**
+Tener `node_modules` instalado en Fomalhaut (`npm install`). 
+Ensayo completo con el wifi desactivado siguiendo esta guía.
+Portátil: suspensión y bloqueo de pantalla desactivados.
 
 ## Puesta en marcha (sin internet)
 
